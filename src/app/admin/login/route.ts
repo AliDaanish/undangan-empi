@@ -1,0 +1,24 @@
+import { NextResponse } from "next/server";
+import { COOKIE, passwordMatches, sessionToken } from "@/lib/adminAuth";
+
+export async function POST(req: Request) {
+  const body = await req.json().catch(() => null);
+  if (typeof body?.password !== "string" || !passwordMatches(body.password)) {
+    return NextResponse.json({ ok: false, error: "Password salah" }, { status: 401 });
+  }
+  const res = NextResponse.json({ ok: true });
+  res.cookies.set(COOKIE, sessionToken(), {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 7,
+  });
+  return res;
+}
+
+export async function DELETE() {
+  const res = NextResponse.json({ ok: true });
+  res.cookies.set(COOKIE, "", { path: "/", maxAge: 0 });
+  return res;
+}
