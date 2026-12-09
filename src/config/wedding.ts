@@ -1,19 +1,17 @@
 // Semua data undangan ada di sini. Ganti isinya, komponen tidak perlu disentuh.
-const dummy = (seed: string, w = 800, h = 1000) => `https://picsum.photos/seed/${seed}/${w}/${h}`;
-
 export const wedding = {
-  groom: { nickname: "Rizky", fullName: "Rizky Pratama", parents: "Putra dari Bpk. A & Ibu B", photo: dummy("groom", 600, 600) },
-  bride: { nickname: "Nadya", fullName: "Nadya Safitri", parents: "Putri dari Bpk. C & Ibu D", photo: dummy("bride", 600, 600) },
+  groom: { nickname: "Regi", fullName: "Andrian Reginald", parents: "Putra dari Bpk. Suhana & Ibu Tiwi", photo: "/couple/groom.jpeg" },
+  bride: { nickname: "Upi", fullName: "Lutfi Latipah", parents: "Putri dari Bpk. M. Ade Sopian & Ibu Siti Nur Hasanah", photo: "/couple/bride.jpeg" },
   // Format ISO dengan zona waktu WIB (+07:00)
   date: "2026-12-20T08:00:00+07:00",
   endDate: "2026-12-20T13:00:00+07:00",
   dateLabel: "Ahad, 20 Desember 2026",
   venue: {
     name: "Gedung Serbaguna Contoh",
-    address: "Jl. Contoh No. 1, Bandung, Jawa Barat",
-    lat: -6.9175,
-    lng: 107.6191,
-    mapsUrl: "https://maps.google.com/?q=-6.9175,107.6191",
+    address: "Jl. Sariwangi Kp. Lembur Tengah No. 11 Rt 02/Rw 05 Desa Sariwangi Kec. Parongpong Kab. Bandung barat, Jawa Barat",
+    lat: -6.869648922320592,
+    lng: 107.56845071647824,
+    mapsUrl: "https://maps.app.goo.gl/C3QRQfSFDw3c5AJ5A",
   },
   story: [
     { year: "2019", title: "Pertama Bertemu", text: "Kami bertemu di sebuah acara kampus. Awalnya hanya saling sapa." },
@@ -25,14 +23,13 @@ export const wedding = {
     { time: "11:00", title: "Resepsi", note: "Ramah tamah dan makan siang" },
     { time: "13:00", title: "Selesai", note: "Terima kasih atas doa restunya" },
   ],
-  gallery: ["g1", "g2", "g3", "g4", "g5", "g6"].map((s) => dummy(s)),
+  gallery: ["/gallery/g1.jpeg", "/gallery/g2.jpeg", "/gallery/g3.jpeg", "/gallery/g4.jpeg", "/gallery/g5.jpeg", "/gallery/g6.jpeg"],
   gift: {
     note: "Doa restu Anda adalah hadiah terbaik bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui:",
     accounts: [
-      { bank: "BCA", number: "1234567890", holder: "Rizky Pratama" },
-      { bank: "DANA", number: "081234567890", holder: "Nadya Safitri" },
+      { bank: "BCA", number: "1393999326", holder: "LUTFI LATIPAH" },
     ],
-    qris: null as string | null, // contoh: "/qris.png" (taruh gambar di public/qris.png)
+    qris: "/qris.png" as string | null, // contoh: "/qris.png" (taruh gambar di public/qris.png)
   },
   music: "/audio/music.mp3", // taruh file lagu di public/audio/music.mp3
 };

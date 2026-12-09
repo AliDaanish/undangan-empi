@@ -1,8 +1,12 @@
 "use client";
 
+import { CalendarPlus } from "lucide-react";
+import { googleCalendarUrl } from "@/lib/ics";
 import { useEffect, useState } from "react";
 import { wedding } from "@/config/wedding";
 import { Reveal, SectionTitle } from "./Reveal";
+
+const btn = "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition";
 
 const calc = () => {
   const diff = Math.max(0, new Date(wedding.date).getTime() - Date.now());
@@ -25,7 +29,7 @@ export default function Countdown() {
   }, []);
 
   return (
-    <section className="mx-auto max-w-3xl px-6 py-20">
+    <section className="mx-auto max-w-3xl px-6 py-20 flex flex-col">
       <SectionTitle eyebrow="Menuju Hari Bahagia" title="Hitung Mundur" />
       <Reveal className="grid grid-cols-4 gap-3">
         {Object.entries(t ?? { Hari: 0, Jam: 0, Menit: 0, Detik: 0 }).map(([label, v]) => (
@@ -35,6 +39,9 @@ export default function Countdown() {
           </div>
         ))}
       </Reveal>
+      <a href={googleCalendarUrl()} target="_blank" rel="noopener noreferrer" className={`${btn} border border-maroon text-maroon hover:bg-maroon hover:text-cream mt-6`}>
+        <CalendarPlus size={16} /> Google Calendar
+      </a>
     </section>
   );
 }

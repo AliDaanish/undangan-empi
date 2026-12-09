@@ -5,7 +5,7 @@ import { Reveal, SectionTitle } from "./Reveal";
 function Person({ p, delay }: { p: typeof wedding.groom; delay: number }) {
   return (
     <Reveal delay={delay} className="text-center">
-      <div className="relative mx-auto h-44 w-44 overflow-hidden rounded-full ring-4 ring-gold/70">
+      <div className="relative mx-auto h-44 w-44 overflow-hidden rounded-2xl ring-4 ring-gold/70">
         <Image src={p.photo} alt={p.fullName} fill sizes="176px" className="object-cover" />
       </div>
       <h3 className="mt-5 font-serif text-3xl font-semibold text-maroon">{p.fullName}</h3>

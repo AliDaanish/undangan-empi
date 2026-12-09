@@ -93,14 +93,7 @@ export default function Rsvp({ guestName }: { guestName: string }) {
                   <p className="mt-2 text-sm leading-relaxed text-maroon-dark/80">
                     Kami memahami Anda tidak bisa hadir, dan kami sangat menghargai doa Anda. Jika berkenan memberikan tanda kasih, dapat melalui:
                   </p>
-                  <Gift />
-                  <p className="mt-4 text-sm text-maroon-dark/80">
-                    Tunjukkan QR ini ke penerima tamu saat check-in di {wedding.venue.name}.
-                  </p>
-                  <div className="mx-auto mt-4 w-fit rounded-lg border border-gold/50 p-3">
-                    <QRCodeSVG value={saved.token} size={180} fgColor="#4a0e17" />
-                  </div>
-                  <p className="mt-3 text-xs text-maroon-dark/60">Screenshot QR ini agar mudah dibuka nanti.</p>
+                  <Gift />                  
                 </>
               )}
 
