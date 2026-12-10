@@ -8,7 +8,7 @@ import Image from "next/image";
 export default function Cover({ guestName, onOpen }: { guestName: string; onOpen: () => void }) {
   return (
     <motion.div
-    className="bg-[url('/bg1.svg')] bg-[length:400px] bg-bottom-left bg-no-repeat fixed inset-0 mx-auto max-w-[430px] z-50 flex flex-col items-center justify-start pt-42 bg-maroon px-4 text-center text-cream"
+    className="bg-[url('/bg1.svg')] bg-[length:200px] bg-bottom-left bg-no-repeat fixed inset-0 mx-auto max-w-[430px] z-50 flex flex-col items-center justify-start pt-42 bg-maroon px-4 text-center text-cream"
     exit={{ y: "-100%" }}
     transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
     >
