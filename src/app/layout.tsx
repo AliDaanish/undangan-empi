@@ -9,12 +9,26 @@ const pinyon = Pinyon_Script({ subsets: ["latin"], weight: ["400"], variable: "-
 
 const title = `Undangan Pernikahan ${coupleTitle}`;
 const description = `Kami mengundang Anda di pernikahan kami, ${wedding.dateLabel}.`;
+const siteUrl = "https://upiregi-wedding.vercel.app";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title,
   description,
-  openGraph: { title, description, type: "website", locale: "id_ID" },
+  openGraph: { 
+    title: "Undangan Pernikahan Upi & Regi",
+    description: "Ahad, 20 Desember 2026 • Bandung Barat",
+    url: "/",
+    siteName: "Upi & Regi",
+    type: "website",
+    locale: "id_ID", 
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Undangan Upi & Regi",
+      },] },
 };
 export const viewport: Viewport = { themeColor: "#800000", width: "device-width", initialScale: 1 };
 
