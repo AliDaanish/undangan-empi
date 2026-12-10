@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import Cover from "./Cover";
 import MusicPlayer from "./MusicPlayer";
+import { OpenContext } from "./OpenContext";
 import { wedding } from "@/config/wedding";
 
 export default function InvitationShell({ guestName, children }: { guestName: string; children: React.ReactNode }) {
@@ -32,11 +33,13 @@ export default function InvitationShell({ guestName, children }: { guestName: st
   };
 
   return (
-    <>
-      <audio ref={audioRef} src={wedding.music} loop preload="auto" />
-      <AnimatePresence>{!opened && <Cover guestName={guestName} onOpen={handleOpen} />}</AnimatePresence>
-      <main>{children}</main>
-      {opened && <MusicPlayer playing={playing} onToggle={toggleMusic} />}
-    </>
+    <OpenContext.Provider value={opened}>
+      <div className="min-h-screen bg-maroon-dark">
+        <audio ref={audioRef} src={wedding.music} loop preload="auto" />
+        <AnimatePresence>{!opened && <Cover guestName={guestName} onOpen={handleOpen} />}</AnimatePresence>
+        <main className="mx-auto min-h-screen w-full max-w-[430px] overflow-x-hidden bg-cream shadow-2xl">{children}</main>
+        {opened && <MusicPlayer playing={playing} onToggle={toggleMusic} />}
+      </div>
+    </OpenContext.Provider>
   );
 }

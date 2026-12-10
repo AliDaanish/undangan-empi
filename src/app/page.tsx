@@ -9,6 +9,7 @@ import Location from "@/components/Location";
 import Rsvp from "@/components/Rsvp";
 import Wishes from "@/components/Wishes";
 import Footer from "@/components/Footer";
+import GiftSection from "@/components/GiftSection";
 
 // "Budi-Santoso" -> "Budi Santoso"
 function prettifyGuest(raw?: string) {
@@ -26,12 +27,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
   return (
     <InvitationShell guestName={prettifyGuest(to)}>
       <Hero />
-      <Couple />
       <LoveStory />
+      <Couple />
       <Countdown />
       <Rundown />
       <Gallery />
       <Location />
+      <GiftSection />
       <Rsvp guestName={prettifyGuest(to)} />
       <Wishes guestName={prettifyGuest(to)} />
       <Footer />

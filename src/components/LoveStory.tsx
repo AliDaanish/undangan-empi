@@ -1,21 +1,11 @@
-import { wedding } from "@/config/wedding";
-import { Reveal, SectionTitle } from "./Reveal";
-
 export default function LoveStory() {
   return (
-    <section className="bg-maroon-soft px-6 py-20">
-      <div className="mx-auto max-w-xl">
-        <SectionTitle eyebrow="Love Story" title="Kisah Kami" />
-        <ol className="relative border-l border-gold/60 pl-8">
-          {wedding.story.map((s) => (
-            <Reveal key={s.year} className="relative mb-10 last:mb-0">
-              <span className="absolute -left-[39px] top-1 h-3 w-3 rounded-full bg-maroon ring-4 ring-maroon-soft" />
-              <p className="text-sm font-medium text-gold">{s.year}</p>
-              <h3 className="font-serif text-2xl font-semibold text-maroon">{s.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-maroon-dark/80">{s.text}</p>
-            </Reveal>
-          ))}
-        </ol>
+    <section className="bg-[url('/bot.svg')] bg-[length:full] bg-bottom bg-no-repeat bg-maroon-soft text-center px-6 py-20">
+      <div className="mx-auto max-w-xl flex flex-col items-center gap-6">
+        <h1 className="mt-2 font-serif text-4xl font-semibold text-maroon">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ </h1>
+        <h1 className="text-lg font-medium font-mid text-gold font-arabic">وَمِنْ آيَاتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًۭا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةًۭ وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَءَايَـٰتٍۢ لِّقَوْمٍۢ يَتَفَكَّرُونَ</h1>
+        <p className="text-sm text-maroon-dark/80 italic tracking-wide">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, agar kamu merasa tenteram dan kasih sayang di antara kamu. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir.”</p>
+        <p className="text-sm text-maroon-dark/80 font-extrabold">(QS. Ar-Rum: 21)</p>
       </div>
     </section>
   );

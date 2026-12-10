@@ -21,7 +21,7 @@ export default function Location() {
             src={`https://maps.google.com/maps?q=${venue.lat},${venue.lng}&z=16&output=embed`}
             className="mt-6 h-64 w-full rounded-xl border-0 shadow-md"
           />
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <div className="mt-6 flex flex-col gap-3">
             <a href={venue.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${btn} bg-maroon text-cream hover:bg-maroon-dark`}>
               <MapPin size={16} /> Buka di Google Maps
             </a>

@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Gift from "./Gift";
 import { Reveal, SectionTitle } from "./Reveal";
-import { QRCodeSVG } from "qrcode.react";
-import { wedding } from "@/config/wedding";
 
 type Saved = { token: string; name: string; status: string };
 const KEY = "rsvp-saved";
@@ -89,11 +86,11 @@ export default function Rsvp({ guestName }: { guestName: string }) {
 
               {saved.status === "tidak" && (
                 <>
-                  <p className="font-serif text-2xl font-semibold text-maroon">Mohon maaf, {saved.name}</p>
+                  <p className="font-serif text-2xl font-semibold text-maroon">Keberkahan dan Kesehatan selalu untuk, {saved.name}</p>
                   <p className="mt-2 text-sm leading-relaxed text-maroon-dark/80">
-                    Kami memahami Anda tidak bisa hadir, dan kami sangat menghargai doa Anda. Jika berkenan memberikan tanda kasih, dapat melalui:
+                    Kami memahami Anda tidak bisa hadir, dan kami sangat menghargai doa dan restu Anda.
                   </p>
-                  <Gift />                  
+                  {/* <Gift />                   */}
                 </>
               )}
 

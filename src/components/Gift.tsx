@@ -34,7 +34,7 @@ export default function Gift() {
         <div key={a.number} className="flex items-center justify-between gap-3 rounded-xl border border-gold/50 bg-white px-4 py-3">
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-widest text-gold">{a.bank}</p>
-            <p className="font-serif text-xl font-semibold tabular-nums text-maroon">{a.number}</p>
+            <p className="font-arial text-xl font-semibold tabular-nums text-maroon">{a.number}</p>
             <p className="truncate text-xs text-maroon-dark/70">a.n. {a.holder}</p>
           </div>
           <button onClick={() => handleCopy(a.number)}
@@ -50,7 +50,7 @@ export default function Gift() {
           <div className="relative mx-auto mt-3 h-56 w-56 overflow-hidden rounded-xl border border-gold/50 bg-white">
             <Image src={gift.qris} alt="QRIS tanda kasih" fill sizes="224px" className="object-contain p-2" />
           </div>
-          <p className="mt-3 text-xs text-maroon-dark/60">
+          <p className="mt-3 text-xs">
             Screenshot gambar ini, lalu pilih scan dari galeri di aplikasi pembayaran Anda.
           </p>
         </div>
